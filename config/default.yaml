@@ -1,0 +1,62 @@
+system:
+  mode: mock  # "mock" or "real"
+  log_db_path: "data/segregator.db"
+  classes:
+    - plastic
+    - paper_cardboard
+    - metal
+    - glass
+    - other_reject
+
+camera:
+  device_index: 0
+  width: 640
+  height: 480
+  fps: 30
+  frames_per_capture: 3
+
+spectral:
+  i2c_bus: 1
+  integration_time_ms: 50
+  gain: 16
+  readings_per_capture: 3
+  wavelengths_nm: [410, 435, 460, 485, 510, 535, 560, 585, 610, 645, 680, 705, 730, 760, 810, 860, 900, 940]
+  calibration_file: "config/calibration/spectral_ref.yaml"
+
+sensors:
+  break_beam_gpio: 17
+  inductive_metal_gpio: 27
+  estop_gpio: 22
+  poll_interval_s: 0.02
+  sensing_timeout_s: 5.0
+
+conveyor:
+  pwm_gpio: 18
+  dir_gpio: 23
+  default_speed: 0.6  # 0.0 to 1.0
+
+arm:
+  i2c_bus: 1
+  pca9685_address: 0x40
+  dof: 5
+  gripper_channel: 5
+  joint_limits_deg:
+    - [0, 180]
+    - [15, 165]
+    - [15, 165]
+    - [0, 180]
+    - [0, 180]
+  max_speed_deg_per_s: 90.0
+  poses_file: "config/calibration/arm_poses.yaml"
+
+ml:
+  image_model_path: "models/image_classifier.onnx"
+  spectral_model_path: "models/spectral_classifier.joblib"
+  image_weight: 0.6
+  spectral_weight: 0.4
+  metal_sensor_boost: 0.35
+  confidence_threshold: 0.55
+
+dashboard:
+  host: "0.0.0.0"
+  port: 8000
