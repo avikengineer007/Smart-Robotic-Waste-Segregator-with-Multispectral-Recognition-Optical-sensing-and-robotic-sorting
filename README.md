@@ -1,0 +1,2 @@
+# Smart-Robotic-Waste-Segregator-with-Multispectral-Recognition-Optical-sensing-and-robotic-sorting
+Tabletop robotic waste segregator for Raspberry Pi 5 combining camera vision (ONNX Runtime), 18-channel AS7265x multispectral sensing (scikit-learn), and inductive metal detection via weighted late fusion. Sorts plastic, paper/cardboard, metal, glass, and reject using a servo arm, FastAPI dashboard, SQLite logging, and full simulation mode.
